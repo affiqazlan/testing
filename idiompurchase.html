@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Purchase — Idiom Games Hub (RM5)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root { --primary:#3498db; --primary-dark:#2980b9; --dark:#2c3e50; --light:#ecf0f1; --gray:#95a5a6; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#f8f9fa; margin:0; padding:20px; color:#333; }
+    .container { max-width:900px; margin:0 auto; background:#fff; padding:24px; border-radius:14px; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+    h1 { margin:0 0 8px; color:var(--dark); }
+    .subtitle { color:var(--gray); margin:0 0 16px; }
+    .top-tabs{ display:flex; gap:10px; flex-wrap:wrap; }
+    .tab-btn{ display:inline-block; background:var(--primary); color:#fff; text-decoration:none; padding:8px 14px; border-radius:8px; font-weight:600; border:2px solid var(--primary); }
+    .tab-btn:hover{ background: var(--primary-dark); border-color: var(--primary-dark); }
+    .wrap { display:grid; grid-template-columns: 1fr; gap:18px; }
+    @media(min-width:880px){ .wrap{ grid-template-columns: 1.1fr 1fr; } }
+    .panel{ background:#fff; border:2px solid var(--light); border-radius:12px; padding:16px; box-shadow:0 3px 10px rgba(0,0,0,0.06); }
+    .panel h2{ margin:0 0 8px; color:var(--dark); }
+    .small{ color:var(--gray); font-size:0.92em; }
+    .qr{ display:flex; align-items:center; justify-content:center; background:#fff; border:2px dashed var(--light); border-radius:10px; padding:16px; }
+    .qr img{ max-width:260px; height:auto; display:block; }
+    .form-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:12px; }
+    label{ display:block; font-size:0.9em; color:var(--dark); margin-bottom:6px; }
+    input, select, textarea{ width:100%; border:1.6px solid #e4e7eb; border-radius:8px; padding:10px 12px; font-size:0.95em; box-sizing:border-box; }
+    .btn{ background:var(--primary); border:none; color:#fff; border-radius:8px; padding:10px 16px; font-weight:600; cursor:pointer; }
+    .btn:disabled{ opacity:.6; cursor:not-allowed; }
+    .price-row{ display:flex; justify-content:space-between; font-weight:700; margin-top:8px; }
+    .alert{ margin-top:10px; padding:10px 12px; border-radius:8px; display:none; }
+    .ok{ background:#e9f7ef; color:#2e7d32; border:1px solid #c8e6c9; }
+    .err{ background:#fdecea; color:#c62828; border:1px solid #ffcccb; }
+    footer { margin-top:20px; color:var(--gray); font-size:0.9em; text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🛒 Purchase (RM5)</h1>
+    <p class="subtitle">Scan the QR to pay, then fill in the form. Your order will be emailed to us with the receipt attached.</p>
+    <div class="top-tabs">
+      <a class="tab-btn" href="idiomhomepage.html">🏠 Home</a>
+      <a class="tab-btn" href="testimonies.html">🎓 Testimonies</a>
+    </div>
+
+    <div class="wrap">
+      <div class="panel">
+        <h2>1) Pay via QR</h2>
+        <p class="small">Put your QR image as <code>qr_payment.png</code> (same folder) or change the <code>src</code> below.</p>
+        <div class="qr"><img src="qr_payment.png" alt="QR code to pay RM5"></div>
+        <p class="small">Reference format: <b>YourName-Product-Qty</b> (e.g., <i>Afiq-OfflineHTML-2</i>)</p>
+      </div>
+
+      <div class="panel">
+        <h2>2) Submit Order</h2>
+        <form id="purchaseForm">
+          <div class="form-grid">
+            <div><label for="buyerName">Full Name</label><input id="buyerName" name="buyerName" type="text" required placeholder="Your name"></div>
+            <div><label for="buyerEmail">Email</label><input id="buyerEmail" name="buyerEmail" type="email" required placeholder="you@example.com"></div>
+            <div><label for="product">Product</label>
+              <select id="product" name="product" required>
+                <option value="Offline HTML (ZIP)">Offline HTML (ZIP)</option>
+                <option value="SCORM Package">SCORM Package</option>
+              </select>
+            </div>
+            <div><label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" value="1" required></div>
+            <div><label for="notes">Notes (optional)</label><textarea id="notes" name="notes" rows="3" placeholder="School/LMS info, special request, etc."></textarea></div>
+            <div><label for="paymentProof">Attach Payment Proof (PNG/JPG/PDF)</label><input id="paymentProof" name="paymentProof" type="file" accept=".png,.jpg,.jpeg,.pdf" required></div>
+          </div>
+          <div class="price-row"><div>Total</div><div>RM <span id="totalPrice">5</span></div></div>
+          <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" type="submit" id="submitBtn">Email Order</button>
+            <span class="small">We’ll email the download after verification.</span>
+          </div>
+          <div id="okMsg" class="alert ok">Thank you! Your order has been emailed. Please check your inbox for a copy.</div>
+          <div id="errMsg" class="alert err">Sorry, something went wrong. Please try again.</div>
+        </form>
+      </div>
+    </div>
+
+    <footer>© Idiom Games Hub</footer>
+  </div>
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    // 1) Create EmailJS account, add Email Service, create Template with fields:
+    //    buyerName, buyerEmail, product, quantity, total, notes
+    //    Enable "Allow Attachments" (file input name MUST be 'paymentProof')
+    // 2) Replace keys/IDs below:
+    const EMAILJS_PUBLIC_KEY = "jp4pTx9Fq8LpDW8Mz";
+    const EMAILJS_SERVICE_ID = "service_2658asr";
+    const EMAILJS_TEMPLATE_ID = "template_3kb3yjq";
+    const PRICE_PER_UNIT = 5;
+
+    (function(){
+      emailjs.init(EMAILJS_PUBLIC_KEY);
+
+      const formEl = document.getElementById('purchaseForm');
+      const qtyEl = document.getElementById('quantity');
+      const totalEl = document.getElementById('totalPrice');
+      const submitBtn = document.getElementById('submitBtn');
+      const okMsg = document.getElementById('okMsg');
+      const errMsg = document.getElementById('errMsg');
+
+      function updateTotal(){
+        const q = Math.max(1, parseInt(qtyEl.value || "1", 10));
+        totalEl.textContent = String(q * PRICE_PER_UNIT);
+      }
+      qtyEl.addEventListener('input', updateTotal);
+      updateTotal();
+
+      formEl.addEventListener('submit', function(e){
+        e.preventDefault();
+        okMsg.style.display = 'none'; errMsg.style.display = 'none';
+        submitBtn.disabled = true; submitBtn.textContent = "Sending...";
+
+        // Add calculated total as hidden field (so it goes with sendForm)
+        let hidden = document.getElementById('calc_total_hidden');
+        if(!hidden){
+          hidden = document.createElement('input');
+          hidden.type = 'hidden'; hidden.name = 'total'; hidden.id = 'calc_total_hidden';
+          formEl.appendChild(hidden);
+        }
+        hidden.value = document.getElementById('totalPrice').textContent;
+
+        emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formEl)
+          .then(function(){
+            okMsg.style.display = 'block'; formEl.reset(); updateTotal();
+          })
+          .catch(function(err){ console.error(err); errMsg.style.display = 'block'; })
+          .finally(function(){ submitBtn.disabled = false; submitBtn.textContent = "Email Order"; });
+      });
+    })();
+  </script>
+</body>
+</html>

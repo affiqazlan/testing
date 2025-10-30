@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Testimonies — Idiom Games Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --primary:#3498db; --primary-dark:#2980b9; --dark:#2c3e50; --light:#ecf0f1; --gray:#95a5a6;
+    }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#f8f9fa; margin:0; padding:20px; color:#333; }
+    .container { max-width:900px; margin:0 auto; background:#fff; padding:24px; border-radius:14px; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+    h1 { margin:0 0 8px; color:var(--dark); }
+    .subtitle { color:var(--gray); margin:0 0 16px; }
+    .top-tabs{ display:flex; gap:10px; flex-wrap:wrap; }
+    .tab-btn{ display:inline-block; background:var(--primary); color:#fff; text-decoration:none; padding:8px 14px; border-radius:8px; font-weight:600; border:2px solid var(--primary); }
+    .tab-btn:hover{ background: var(--primary-dark); border-color: var(--primary-dark); }
+    .grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:18px; margin-top:18px; }
+    .card{ background:#fff; border:2px solid var(--light); border-radius:12px; padding:12px; box-shadow:0 3px 10px rgba(0,0,0,0.06); }
+    .name{ font-weight:700; margin-bottom:8px; color:var(--dark); }
+    .video{ position:relative; width:100%; padding-top:56.25%; overflow:hidden; border-radius:10px; background:#000; }
+    .video iframe, .video video { position:absolute; inset:0; width:100%; height:100%; }
+    footer { margin-top:20px; color:var(--gray); font-size:0.9em; text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎓 Student Testimonies</h1>
+    <p class="subtitle">Real feedback from learners who tried the Idiom Games Hub.</p>
+    <div class="top-tabs">
+      <a class="tab-btn" href="idiomhomepage.html">🏠 Home</a>
+      <a class="tab-btn" href="purchase.html">🛒 Purchase</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="name">Aida — CEFR A2</div>
+        <div class="video">
+          <!-- Replace VIDEOIDx or swap for <video src="aida.mp4" controls></video> -->
+          <iframe src="https://www.youtube.com/embed/VIDEOID1" title="Aida testimony" frameborder="0" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div class="card">
+        <div class="name">Haziq — CEFR B1</div>
+        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEOID2" title="Haziq testimony" frameborder="0" allowfullscreen></iframe></div>
+      </div>
+      <div class="card">
+        <div class="name">Meera — CEFR B2</div>
+        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEOID3" title="Meera testimony" frameborder="0" allowfullscreen></iframe></div>
+      </div>
+      <div class="card">
+        <div class="name">Syafiqah — CEFR C1</div>
+        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEOID4" title="Syafiqah testimony" frameborder="0" allowfullscreen></iframe></div>
+      </div>
+      <div class="card">
+        <div class="name">Leon — CEFR C2</div>
+        <div class="video"><iframe src="https://www.youtube.com/embed/VIDEOID5" title="Leon testimony" frameborder="0" allowfullscreen></iframe></div>
+      </div>
+    </div>
+
+    <footer>© Idiom Games Hub</footer>
+  </div>
+</body>
+</html>
